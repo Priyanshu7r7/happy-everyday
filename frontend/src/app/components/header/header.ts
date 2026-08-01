@@ -75,18 +75,22 @@ export class HeaderComponent {
   }
 
   get qrCodeUrl(): string {
-    const baseUrl = encodeURIComponent(this.document.location.origin + '/');
-    return `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${baseUrl}`;
+    const currentUrl = encodeURIComponent(this.currentUrl);
+    return `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${currentUrl}`;
   }
 
   get currentUrl(): string {
-    return this.document.location.origin + '/';
+    let url = this.document.location.href;
+    if (url.includes('/admin') || url.includes('/login')) {
+      return this.document.location.origin + '/';
+    }
+    return url;
   }
 
   copied = false;
 
   copyUrl() {
-    navigator.clipboard.writeText(this.document.location.origin + '/').then(() => {
+    navigator.clipboard.writeText(this.currentUrl).then(() => {
       this.copied = true;
       setTimeout(() => this.copied = false, 2000);
     });
