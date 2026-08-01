@@ -1,0 +1,9 @@
+<div class="app-layout" [class.sidebar-closed]="!layout.isSidebarOpen()" [class.no-sidebar]="isAdminRoute">
+  <app-sidebar class="sidebar" *ngIf="!isAdminRoute"></app-sidebar>
+  <div class="main-wrapper">
+    <app-header class="header"></app-header>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

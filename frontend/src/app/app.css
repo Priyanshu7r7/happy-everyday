@@ -1,0 +1,80 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: var(--color-sidebar-bg);
+  border-right: 1px solid #1a202c;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
+
+.main-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+
+.app-layout.sidebar-closed .sidebar {
+  width: 0;
+  border-right: none;
+  overflow: hidden;
+}
+
+.app-layout.sidebar-closed .sidebar .sidebar-nav .nav-item,
+.app-layout.sidebar-closed .sidebar .sidebar-nav .category-header {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.app-layout.sidebar-closed .sidebar .sidebar-nav span,
+.app-layout.sidebar-closed .sidebar .sidebar-header .login-btn,
+.app-layout.sidebar-closed .sidebar .sidebar-header .make-album-btn,
+.app-layout.sidebar-closed .sidebar .subcategory-grid {
+  display: none;
+}
+
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    transform: translateX(0);
+    width: 260px;
+  }
+
+  .app-layout.sidebar-closed .sidebar {
+    transform: translateX(-100%);
+    width: 260px;
+  }
+  
+  
+  .app-layout.sidebar-closed .sidebar .sidebar-nav .nav-item,
+  .app-layout.sidebar-closed .sidebar .sidebar-nav .category-header {
+    justify-content: flex-start;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}

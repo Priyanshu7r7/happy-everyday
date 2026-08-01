@@ -1,0 +1,37 @@
+<div class="sidebar-header">
+  <button class="icon-btn back-btn" (click)="layout.toggleSidebar()">
+    
+    <svg *ngIf="layout.isSidebarOpen()" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    
+    <svg *ngIf="!layout.isSidebarOpen()" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+  <button class="btn btn-outline login-btn" *ngIf="!auth.isAdminLoggedIn() && layout.isSidebarOpen()" routerLink="/login">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    Login
+  </button>
+  <button class="btn btn-outline login-btn" *ngIf="auth.isAdminLoggedIn() && layout.isSidebarOpen()" (click)="auth.logout()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+    Logout
+  </button>
+</div>
+
+<div class="sidebar-nav">
+  <div class="nav-item home-item" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" [class.collapsed]="!layout.isSidebarOpen()" (click)="clearSearch()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <span *ngIf="layout.isSidebarOpen()">Happy Everyday - Home</span>
+  </div>
+
+  <div class="category-list">
+    <div class="category-group" *ngFor="let cat of mainCategories()">
+      <div class="category-header" [class.collapsed]="!layout.isSidebarOpen()" [routerLink]="['/album', cat.id]" routerLinkActive="active" (click)="clearSearch()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        <span *ngIf="layout.isSidebarOpen()">{{ cat.name }}</span>
+      </div>
+      <div class="subcategory-grid" *ngIf="layout.isSidebarOpen() && getSubcategories(cat.id).length > 0">
+        <div class="subcategory-item" *ngFor="let sub of getSubcategories(cat.id)" [routerLink]="['/album', sub.id]" routerLinkActive="active">
+          {{ sub.name }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

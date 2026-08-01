@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.angular/
+.env
+backend/server
+backend/uploads/
+happy-everyday-source.zip

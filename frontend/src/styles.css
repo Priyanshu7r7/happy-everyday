@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --color-sidebar-bg: #222b36;
+  --color-sidebar-hover: #2d3748;
+  --color-sidebar-text: #a0aec0;
+  --color-sidebar-text-active: #ffffff;
+  
+  --color-topbar-bg: #2d3748;
+  --color-topbar-text: #ffffff;
+  
+  --color-main-bg: #f8fafc;
+  --color-card-bg: #ffffff;
+  --color-border: #e2e8f0;
+  
+  --color-text-main: #1a202c;
+  --color-text-muted: #718096;
+  
+  --color-accent-red: #e53e3e; 
+  --color-accent-yellow: #ecc94b; 
+  --color-primary-cyan: #0bc5ea; 
+
+  --font-family: 'Roboto', sans-serif;
+}
+
+body.dark-theme {
+  --color-main-bg: #1a202c;
+  --color-card-bg: #2d3748;
+  --color-border: #4a5568;
+  
+  --color-text-main: #f7fafc;
+  --color-text-muted: #a0aec0;
+  
+  --color-topbar-bg: #171923;
+  --color-sidebar-bg: #171923;
+  --color-sidebar-hover: #2d3748;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-main-bg);
+  color: var(--color-text-main);
+  overflow: hidden; 
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}

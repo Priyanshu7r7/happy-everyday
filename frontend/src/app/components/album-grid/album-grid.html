@@ -1,0 +1,74 @@
+<div class="grid-header">
+  <div class="breadcrumb">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <a routerLink="/" *ngIf="currentAlbumId()" style="text-decoration: none; color: var(--color-accent-red); margin-left: 5px; cursor: pointer;">Home</a>
+    
+    <ng-container *ngFor="let crumb of breadcrumbs(); let last = last">
+      <span style="margin: 0 5px; color: #666;">/</span>
+      <a *ngIf="!last" [routerLink]="['/album', crumb.id]" style="text-decoration: none; color: var(--color-accent-red); cursor: pointer;">{{ crumb.name }}</a>
+      <span *ngIf="last" style="color: #666;">{{ crumb.name }}</span>
+    </ng-container>
+  </div>
+  <div class="file-count">{{ totalFiles() }} Items</div>
+</div>
+
+<div class="grid-container" 
+     [ngClass]="'layout-' + layout.viewMode()"
+     [style.--layout-size]="layout.size()"
+     [style.--layout-space]="layout.space()">
+  
+  
+  <div class="album-card" *ngFor="let album of displayedAlbums()" [routerLink]="['/album', album.id]">
+    <div class="album-image-wrapper">
+      <img *ngIf="getAlbumCover(album)" [src]="getAlbumCover(album)" [alt]="album.name" class="album-preview-img real-img">
+      
+      
+      <div *ngIf="!getAlbumCover(album)" class="text-preview">
+        <h2>{{ album.name }}</h2>
+      </div>
+      
+      <div class="file-count-overlay">{{ getAlbumFileCount(album) }} Files</div>
+    </div>
+    <div class="album-footer">
+      <svg class="folder-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+      <span class="album-title" *ngIf="layout.showFileName()">{{ album.name }}</span>
+    </div>
+  </div>
+
+  
+  <div class="album-card" *ngFor="let file of displayedFiles()" (click)="openImage(api.getMediaUrl(file.file_url))" style="cursor: pointer;">
+    <div class="album-image-wrapper">
+      <img [src]="api.getMediaUrl(file.file_url)" [alt]="file.filename" class="album-preview-img real-img">
+    </div>
+    <div class="album-footer">
+      <svg style="color: var(--color-text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      <span class="album-title" *ngIf="layout.showFileName()">{{ file.filename }}</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="lightbox-overlay" *ngIf="selectedImage()" (click)="closeImage()">
+  <div class="lightbox-content" (click)="$event.stopPropagation()">
+    <button class="lightbox-close" (click)="closeImage()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <img [src]="selectedImage()" class="lightbox-image" alt="Full screen image">
+  </div>
+</div>
+
+
+<div class="fab">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="#e53e3e"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+  <span>176</span>
+</div>
+
+<div class="footer-bar">
+  <div class="footer-left">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--color-accent-red)"><path d="M12 2L2 22h20L12 2z"></path></svg>
+    HAPPY EVERYDAY
+  </div>
+  <div class="footer-right">
+    ⚠ Report ⚙ Settings ☁ 36.77w
+  </div>
+</div>
